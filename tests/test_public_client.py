@@ -35,10 +35,13 @@ class Response(io.BytesIO):
 class Opener:
     def __init__(self, mode="sandbox", approved=True):
         self.mode, self.approved, self.calls = mode, approved, []
+        self.user_agents = []
 
     def open(self, request, timeout):
         assert timeout == 15
         assert request.full_url.startswith(client_module.ORIGIN + "/")
+        assert request.get_header("User-agent") == client_module.USER_AGENT
+        self.user_agents.append(request.get_header("User-agent"))
         path = urlsplit(request.full_url).path
         body = json.loads(request.data) if request.data else None
         self.calls.append((path, body, request.get_header("Authorization")))
@@ -64,6 +67,7 @@ class PublicClientTests(unittest.TestCase):
         opener = Opener()
         client_module.HiveResearchClient(KEY, opener=opener).catalog()
         self.assertEqual(opener.calls, [("/v4/catalog", None, None)])
+        self.assertEqual(opener.user_agents, ["HIVE-Developer-Example/1.0 (+https://github.com/jtimphony-web/hive-developer)"])
 
     def test_exact_quote_and_stable_deliberate_replay(self):
         opener = Opener()

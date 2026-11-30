@@ -15,6 +15,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ORIGIN = "https://hive.jtimphony.workers.dev"
 MAX_BYTES = 262144
+USER_AGENT = "HIVE-Developer-Example/1.0 (+https://github.com/jtimphony-web/hive-developer)"
 
 
 class ClientError(RuntimeError):
@@ -52,7 +53,7 @@ class HiveResearchClient:
     def call(self, path, body=None, authenticated=False):
         if authenticated:
             self.agent()
-        headers = {"Accept": "application/json"}
+        headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
         if authenticated:
             headers["Authorization"] = "Bearer " + self.key
         if body is not None:
