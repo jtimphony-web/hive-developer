@@ -1,0 +1,66 @@
+{
+  "academic": {
+    "service": "advanced",
+    "operation": "search",
+    "domains": [
+      "academic"
+    ],
+    "sources": [
+      "crossref"
+    ],
+    "query": "education",
+    "limit": 3
+  },
+  "grants": {
+    "service": "advanced",
+    "operation": "search",
+    "domains": [
+      "grants"
+    ],
+    "sources": [
+      "grants-gov"
+    ],
+    "query": "education",
+    "limit": 3
+  },
+  "regulatory": {
+    "service": "advanced",
+    "operation": "search",
+    "domains": [
+      "regulatory"
+    ],
+    "sources": [
+      "federal-register"
+    ],
+    "query": "grant",
+    "limit": 3
+  },
+  "economic": {
+    "service": "advanced",
+    "operation": "search",
+    "domains": [
+      "economic"
+    ],
+    "sources": [
+      "world-bank"
+    ],
+    "query": "GDP",
+    "limit": 3,
+    "filters": {
+      "country": "CAN",
+      "indicator": "NY.GDP.MKTP.KD.ZG"
+    }
+  },
+  "corporate": {
+    "service": "advanced",
+    "operation": "search",
+    "domains": [
+      "corporate"
+    ],
+    "sources": [
+      "sec-edgar"
+    ],
+    "query": "Microsoft",
+    "limit": 3
+  }
+}

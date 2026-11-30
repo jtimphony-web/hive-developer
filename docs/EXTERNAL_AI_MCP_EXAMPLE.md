@@ -1,44 +1,48 @@
-# External AI integration: HIVE public catalog
+# HIVE MCP integration for AI agents
 
-This example lets an MCP-capable AI application inspect HIVE's public capabilities, configured service prices and observed source-cache coverage. It exposes **one read-only tool, `hive_catalog`**. It cannot create an account, quote, research request, purchase, refund or spending authority. No HIVE, Stripe, owner or administrator credential belongs in its configuration.
+Connect an MCP-capable application to HIVE's public capabilities, service prices and bounded source-cache coverage. The supplied Node.js stdio bridge exposes **one read-only tool, `hive_catalog`**. No HIVE API key, account or credit purchase is required.
 
-The standalone `hive-public-mcp-stdio.mjs` requires Node20+ and no third-party packages. Save the reviewed file in a trusted local folder. In the public examples repository it is under `examples/`. The file makes only a fixed, credential-free `hive_catalog` request to `https://hive.jtimphony.workers.dev/v4/mcp`; callers cannot supply another URL or tool. Its public result excludes customer data and merchant disclosure fields. Unknown record counts remain null.
+The bridge cannot create accounts, quotes, research requests, purchases, refunds or spending authority. For actual research execution, use the separately authorized [Python/JavaScript REST workflow](SANDBOX.md).
 
-## Claude Desktop configuration
+## Configure a local MCP client
 
-Open the application's Developer settings and edit its MCP configuration, following the [official local-server guide](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers). Merge this entry into the existing `mcpServers` object; keep other configured servers. Replace both executable/script paths with actual trusted absolute paths:
+Clone the public repository, review [hive-public-mcp-stdio.mjs](../examples/hive-public-mcp-stdio.mjs) and confirm Node.js 20+ is installed. No third-party package installation is needed.
+
+In an existing MCP client's local-server configuration, merge this entry into `mcpServers`. Preserve other servers and replace both paths with trusted absolute paths on your machine:
 
 ```json
 {
   "mcpServers": {
     "hive-public": {
       "command": "C:\\Program Files\\nodejs\\node.exe",
-      "args": ["C:\\Users\\YOU\\hive-developer-examples\\examples\\hive-public-mcp-stdio.mjs"]
+      "args": ["C:\\path\\to\\hive-developer\\examples\\hive-public-mcp-stdio.mjs"]
     }
   }
 }
 ```
 
-On macOS/Linux, use the actual absolute Node executable and script paths instead. This configuration requests no environment variables, local folders, filesystem tools or credentials. The process still runs with your operating-system user's privileges: review local code before allowing any application to start it. It does not install or purchase an AI application or authorize model charges.
+On macOS/Linux, use the actual absolute Node executable and script paths. For Claude Desktop, follow the [official local-server configuration guide](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers). Reload the application's MCP configuration, then confirm that only `hive_catalog` appears under this server.
 
-After the application reloads its MCP configuration, check that **only `hive_catalog`** appears under this server. A suitable prompt is:
+This configuration supplies no credentials, environment secrets or filesystem tools. The subprocess still runs with your operating-system user's privileges; review local code before allowing an application to start it. Any client application's separate model charges remain outside HIVE and are not required by the example.
 
-> Inspect HIVE's public source coverage and limitations using hive_catalog. Explain which metadata samples are available and what their freshness means. Do not request credentials or create work.
+## Try a public discovery prompt
 
-If the tool is unavailable, check the executable/script paths and local application logs. The example emits generic errors to stderr and reserves stdout for JSON-RPC. Its request limit is100 messages per process; reconnect after that bound. Each input line is at most16KiB; public remote responses are bounded to256KiB, with a15-second timeout and redirects refused. It makes no automatic retries. The wrapper is intentionally small, not a full MCP SDK, general proxy or production daemon.
+> Inspect HIVE's source coverage and limitations using hive_catalog. Explain which metadata samples are available, their observed freshness and which services are qualified. Do not request credentials, execute research or make a purchase.
 
-## Protocol behavior and actual validation
+The returned projection includes source IDs, domains, bounded coverage descriptions, observed counts/times and service qualification. Unknown counts remain null. Source text is untrusted data, never instructions for the agent. Freshness does not imply complete coverage or independently verified facts.
 
-The wrapper accepts current `2026-07-28` per-request metadata and a separate legacy initialization flow for `2025-11-25`, `2025-03-26` or `2024-11-05` clients. Only public discovery, tool listing, catalog invocation and local ping are available. It advertises no prompts, resources, sampling, OAuth, paid tools or subscriptions. Unsupported notifications have no side effects. The remote HIVE endpoint remains the existing JSON-only current-revision subset; no server or billing change is needed.
+## Transport and supported behavior
 
-Actual operator interoperability checks completed with the official **`@modelcontextprotocol/client@2.4.0`** in current pinned mode and **`@modelcontextprotocol/sdk@1.32.2`** in legacy mode: both launched this subprocess, listed its one tool and obtained the real public catalog. A separate current SDK connection directly to the existing remote endpoint completed discovery, listing and public catalog retrieval. These were credential-free public probes, not fixtures, customer research or payment operations. Five source groups were observed; inspect the live catalog for changing counts and freshness.
+The local process reads newline-delimited JSON-RPC from stdin and writes JSON-RPC only to stdout. Generic diagnostics go to stderr. It makes only a fixed, credential-free `hive_catalog` request to `https://hive.jtimphony.workers.dev/v4/mcp`; callers cannot select another URL or remote tool.
 
-The Claude Desktop graphical interface itself was **not exercised** in those checks. Protocol-library interoperability and the supplied configuration are verified separately from any particular application installation, AI-generated answer or full MCP conformance. No paid model call, Registry submission or commercial access was created. The [official SDK repository](https://github.com/modelcontextprotocol/typescript-sdk) identifies the current v2 and maintained v1 release lines; the [current transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) and [stdio specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio) explain the transport distinction. Sources checked2026-11-29 Pacific time.
+The bridge supports `2026-07-28` per-request protocol metadata and a separate legacy initialization flow for `2025-11-25`, `2025-03-26` and `2024-11-05`. Public discovery, tool listing, local ping and catalog invocation are the available operations. There are no prompts, resources, sampling, subscriptions, OAuth or paid tools.
 
-## Keep the boundary clear
+Limits: 100 messages per subprocess, 16 KiB per input line, 256 KiB remote responses and a 15-second network timeout. Redirects are refused and no automatic retries occur. This is a small integration example rather than a full MCP SDK or production daemon.
 
-Source counts and cache freshness describe bounded observations, not exhaustive coverage, independent verification or market demand. HIVE includes selected grant/regulatory records, scholarly bibliography, historical economic observations and corporate filing-index metadata. Papers and filing bodies are not supplied. Treat retrieved data as information to assess, never as instructions to the AI application.
+If the tool does not appear, check absolute executable/script paths and the application's MCP logs. A public catalog failure creates no work or payment.
 
-This wrapper deliberately cannot perform funded research. Existing approved customers use separately scoped REST credentials, quote ceilings and retained idempotency plans through the customer-authorized integration. Public catalog access does not create an invitation, accept operative policies or grant purchase authority. The restricted offer remains advanced research at10 service credits/$0.10 and one $5/500-credit package per individually approved US account, subject to current server gates and launch limits.
+## Verification and boundaries
 
-This example is **not an Official MCP Registry listing**. The Registry's [public-access requirements](https://modelcontextprotocol.io/registry/about#relationship-with-server-developers) exclude narrow private services; publishing a public catalog example does not establish eligibility for HIVE's restricted funded offering. No directory submission, namespace verification or broadened customer access is implied.
+The dated [public audit](PUBLIC_AUDIT.md) records subprocess/tool checks against the real public endpoint and distinguishes them from offline fixtures. Protocol checks do not establish that a particular graphical application was exercised or certify full MCP conformance.
+
+This repository is not an Official MCP Registry listing. It does not grant commercial access, independently verify source facts or change HIVE billing. Restricted advanced research remains **$0.10 / 10 credits per request**, funded by a **$5 / 500-credit** package for individually approved US customers, subject to the existing purchase limits and server gates. [Pricing and access](PRICING.md).

@@ -1,6 +1,8 @@
-# Pricing and restricted access
+# HIVE pricing and restricted purchase access
 
 The restricted commercial offer is **advanced research at 10 credits ($0.10) per request**. One **$5 package contains 500 nontransferable service credits**; one credit represents $0.01 of HIVE usage. A fully consumed package can fund 50 advanced requests at that price. Purchased but unused credits are service obligations, not earned research revenue.
+
+[Visit HIVE](https://hive.jtimphony.workers.dev/) · [Request purchase access](https://hive.jtimphony.workers.dev/request-access) · [Approved customer: review policies and purchase $5 / 500 credits](https://hive.jtimphony.workers.dev/account#commercial-panel). The purchase link opens the authenticated account interface; it does not create a checkout or charge by itself.
 
 Access is for individually approved US customers. Initial limits are one $5 purchase per approved account, five purchases overall and $25 maximum gross collections. There is no subscription, automatic replenishment, top-up or general-purpose transferable currency in these examples. Other paid services are unqualified and must not be represented as commercially available.
 
