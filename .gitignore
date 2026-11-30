@@ -1,0 +1,10 @@
+.env
+.env.*
+private-*.json
+*-plan.json
+*.plan.json
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
