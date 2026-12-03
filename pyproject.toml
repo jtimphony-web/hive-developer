@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hive-research-api"
+version = "0.1.0"
+description = "Source-linked HIVE research client with explicit scoped execution and spending limits"
+readme = "PYPI_README.md"
+requires-python = ">=3.8"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{name = "HIVE", email = "hivesupport@gmail.com"}]
+dependencies = []
+keywords = ["research", "metadata", "api", "provenance", "grants", "economic-data"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.urls]
+Homepage = "https://hive.jtimphony.workers.dev/"
+Repository = "https://github.com/jtimphony-web/hive-developer"
+Documentation = "https://github.com/jtimphony-web/hive-developer/blob/main/docs/API.md"
+Issues = "https://github.com/jtimphony-web/hive-developer/issues"
+
+[project.scripts]
+hive-research = "hive_research_api.client:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hive_research_api*"]
+
+[tool.setuptools]
+include-package-data = false

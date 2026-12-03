@@ -1,0 +1,671 @@
+{
+  "kind": "actual_sandbox_demonstration",
+  "live_customer_activity": false,
+  "baseline": {
+    "schema": "hive-watch-1",
+    "scope_sha256": "01be28c725b531678cb2a17b412620d1779fe05d4f86248f6fd7a77770b28437",
+    "observed_at": "2026-12-03T05:49:03.717151+00:00",
+    "records": [
+      {
+        "record_id": "crossref:10.53386/nilq.v77irs.1390",
+        "source": "crossref",
+        "title": "Education, education, education ...",
+        "data": {
+          "doi": "10.53386/nilq.v77irs.1390",
+          "journal": "Northern Ireland Legal Quarterly",
+          "publication_parts": [
+            2026,
+            11,
+            16
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.53386/nilq.v77irs.1390",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-11-16"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-11-16",
+        "changed_at": "2026-11-29T02:39:11.758Z",
+        "fingerprint": "4497144e5f77e09479202d714710f0293cd5a5bf912ef6daf4986f03b5b37462"
+      },
+      {
+        "record_id": "crossref:10.1137/26m1946427",
+        "source": "crossref",
+        "title": "Education",
+        "data": {
+          "doi": "10.1137/26m1946427",
+          "journal": "SIAM Review",
+          "publication_parts": [
+            2026,
+            11,
+            12
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.1137/26m1946427",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-11-12"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-11-12",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "ab090852c4f46f3b57db5110b342db2cf8a92d8fc379b58a29ab9babbeb6fb8c"
+      },
+      {
+        "record_id": "crossref:10.4013/arq.2026.221.04",
+        "source": "crossref",
+        "title": "LIGHTING EDUCATION",
+        "data": {
+          "doi": "10.4013/arq.2026.221.04",
+          "journal": "Arquitetura Revista",
+          "publication_parts": [
+            2026,
+            10,
+            23
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.4013/arq.2026.221.04",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-10-23"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-10-23",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "505f7ebec5cce6ffee97935090702e039025701848a17d383c3673af3188a2fc"
+      }
+    ],
+    "observations": [
+      {
+        "observed_at": "2026-12-03T05:49:03.717151+00:00",
+        "records": [
+          {
+            "record_id": "crossref:10.53386/nilq.v77irs.1390",
+            "source": "crossref",
+            "title": "Education, education, education ...",
+            "data": {
+              "doi": "10.53386/nilq.v77irs.1390",
+              "journal": "Northern Ireland Legal Quarterly",
+              "publication_parts": [
+                2026,
+                11,
+                16
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.53386/nilq.v77irs.1390",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-16"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-16",
+            "changed_at": "2026-11-29T02:39:11.758Z",
+            "fingerprint": "4497144e5f77e09479202d714710f0293cd5a5bf912ef6daf4986f03b5b37462"
+          },
+          {
+            "record_id": "crossref:10.1137/26m1946427",
+            "source": "crossref",
+            "title": "Education",
+            "data": {
+              "doi": "10.1137/26m1946427",
+              "journal": "SIAM Review",
+              "publication_parts": [
+                2026,
+                11,
+                12
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.1137/26m1946427",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-12"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-12",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "ab090852c4f46f3b57db5110b342db2cf8a92d8fc379b58a29ab9babbeb6fb8c"
+          },
+          {
+            "record_id": "crossref:10.4013/arq.2026.221.04",
+            "source": "crossref",
+            "title": "LIGHTING EDUCATION",
+            "data": {
+              "doi": "10.4013/arq.2026.221.04",
+              "journal": "Arquitetura Revista",
+              "publication_parts": [
+                2026,
+                10,
+                23
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.4013/arq.2026.221.04",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-10-23"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-10-23",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "505f7ebec5cce6ffee97935090702e039025701848a17d383c3673af3188a2fc"
+          }
+        ]
+      }
+    ],
+    "events": {
+      "baseline_records": 3,
+      "new_to_watch": [],
+      "changed": [],
+      "unchanged": [],
+      "not_in_current_sample": []
+    },
+    "coverage": {
+      "sources": [
+        {
+          "source": "crossref",
+          "cached_records": 542,
+          "last_observed_at": "2026-12-03T05:40:09.579Z",
+          "freshness": "within_cache_window"
+        }
+      ],
+      "requested_sources_without_fresh_cache": [],
+      "candidate_rows_returned": 40,
+      "complete": false,
+      "scope": "Bounded source-specific cache and at most forty indexed unified-cache candidates; not exhaustive discovery"
+    },
+    "source_change_detection": null,
+    "limitations": [
+      "First observation establishes a baseline; it is not newly published information.",
+      "New-to-watch and fingerprint changes refer to this bounded sample, not independent source truth.",
+      "Missing from a later top-N sample does not establish removal, withdrawal or loss of eligibility.",
+      "Cache retrieval time, source publication time and local observation time are distinct.",
+      "At most five snapshots of at most five results; no complete source revision archive."
+    ]
+  },
+  "repeat": {
+    "schema": "hive-watch-1",
+    "scope_sha256": "01be28c725b531678cb2a17b412620d1779fe05d4f86248f6fd7a77770b28437",
+    "observed_at": "2026-12-03T05:49:21.599914+00:00",
+    "records": [
+      {
+        "record_id": "crossref:10.53386/nilq.v77irs.1390",
+        "source": "crossref",
+        "title": "Education, education, education ...",
+        "data": {
+          "doi": "10.53386/nilq.v77irs.1390",
+          "journal": "Northern Ireland Legal Quarterly",
+          "publication_parts": [
+            2026,
+            11,
+            16
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.53386/nilq.v77irs.1390",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-11-16"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-11-16",
+        "changed_at": "2026-11-29T02:39:11.758Z",
+        "fingerprint": "4497144e5f77e09479202d714710f0293cd5a5bf912ef6daf4986f03b5b37462"
+      },
+      {
+        "record_id": "crossref:10.1137/26m1946427",
+        "source": "crossref",
+        "title": "Education",
+        "data": {
+          "doi": "10.1137/26m1946427",
+          "journal": "SIAM Review",
+          "publication_parts": [
+            2026,
+            11,
+            12
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.1137/26m1946427",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-11-12"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-11-12",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "ab090852c4f46f3b57db5110b342db2cf8a92d8fc379b58a29ab9babbeb6fb8c"
+      },
+      {
+        "record_id": "crossref:10.4013/arq.2026.221.04",
+        "source": "crossref",
+        "title": "LIGHTING EDUCATION",
+        "data": {
+          "doi": "10.4013/arq.2026.221.04",
+          "journal": "Arquitetura Revista",
+          "publication_parts": [
+            2026,
+            10,
+            23
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.4013/arq.2026.221.04",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-10-23"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-10-23",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "505f7ebec5cce6ffee97935090702e039025701848a17d383c3673af3188a2fc"
+      }
+    ],
+    "observations": [
+      {
+        "observed_at": "2026-12-03T05:49:03.717151+00:00",
+        "records": [
+          {
+            "record_id": "crossref:10.53386/nilq.v77irs.1390",
+            "source": "crossref",
+            "title": "Education, education, education ...",
+            "data": {
+              "doi": "10.53386/nilq.v77irs.1390",
+              "journal": "Northern Ireland Legal Quarterly",
+              "publication_parts": [
+                2026,
+                11,
+                16
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.53386/nilq.v77irs.1390",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-16"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-16",
+            "changed_at": "2026-11-29T02:39:11.758Z",
+            "fingerprint": "4497144e5f77e09479202d714710f0293cd5a5bf912ef6daf4986f03b5b37462"
+          },
+          {
+            "record_id": "crossref:10.1137/26m1946427",
+            "source": "crossref",
+            "title": "Education",
+            "data": {
+              "doi": "10.1137/26m1946427",
+              "journal": "SIAM Review",
+              "publication_parts": [
+                2026,
+                11,
+                12
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.1137/26m1946427",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-12"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-12",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "ab090852c4f46f3b57db5110b342db2cf8a92d8fc379b58a29ab9babbeb6fb8c"
+          },
+          {
+            "record_id": "crossref:10.4013/arq.2026.221.04",
+            "source": "crossref",
+            "title": "LIGHTING EDUCATION",
+            "data": {
+              "doi": "10.4013/arq.2026.221.04",
+              "journal": "Arquitetura Revista",
+              "publication_parts": [
+                2026,
+                10,
+                23
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.4013/arq.2026.221.04",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-10-23"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-10-23",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "505f7ebec5cce6ffee97935090702e039025701848a17d383c3673af3188a2fc"
+          }
+        ]
+      },
+      {
+        "observed_at": "2026-12-03T05:49:21.599914+00:00",
+        "records": [
+          {
+            "record_id": "crossref:10.53386/nilq.v77irs.1390",
+            "source": "crossref",
+            "title": "Education, education, education ...",
+            "data": {
+              "doi": "10.53386/nilq.v77irs.1390",
+              "journal": "Northern Ireland Legal Quarterly",
+              "publication_parts": [
+                2026,
+                11,
+                16
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.53386/nilq.v77irs.1390",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-16"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-16",
+            "changed_at": "2026-11-29T02:39:11.758Z",
+            "fingerprint": "4497144e5f77e09479202d714710f0293cd5a5bf912ef6daf4986f03b5b37462"
+          },
+          {
+            "record_id": "crossref:10.1137/26m1946427",
+            "source": "crossref",
+            "title": "Education",
+            "data": {
+              "doi": "10.1137/26m1946427",
+              "journal": "SIAM Review",
+              "publication_parts": [
+                2026,
+                11,
+                12
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.1137/26m1946427",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-12"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-12",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "ab090852c4f46f3b57db5110b342db2cf8a92d8fc379b58a29ab9babbeb6fb8c"
+          },
+          {
+            "record_id": "crossref:10.4013/arq.2026.221.04",
+            "source": "crossref",
+            "title": "LIGHTING EDUCATION",
+            "data": {
+              "doi": "10.4013/arq.2026.221.04",
+              "journal": "Arquitetura Revista",
+              "publication_parts": [
+                2026,
+                10,
+                23
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.4013/arq.2026.221.04",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-10-23"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-10-23",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "505f7ebec5cce6ffee97935090702e039025701848a17d383c3673af3188a2fc"
+          }
+        ]
+      }
+    ],
+    "events": {
+      "baseline_records": 0,
+      "new_to_watch": [],
+      "changed": [],
+      "unchanged": [
+        "crossref:10.53386/nilq.v77irs.1390",
+        "crossref:10.1137/26m1946427",
+        "crossref:10.4013/arq.2026.221.04"
+      ],
+      "not_in_current_sample": []
+    },
+    "coverage": {
+      "sources": [
+        {
+          "source": "crossref",
+          "cached_records": 542,
+          "last_observed_at": "2026-12-03T05:40:09.579Z",
+          "freshness": "within_cache_window"
+        }
+      ],
+      "requested_sources_without_fresh_cache": [],
+      "candidate_rows_returned": 40,
+      "complete": false,
+      "scope": "Bounded source-specific cache and at most forty indexed unified-cache candidates; not exhaustive discovery"
+    },
+    "source_change_detection": null,
+    "limitations": [
+      "First observation establishes a baseline; it is not newly published information.",
+      "New-to-watch and fingerprint changes refer to this bounded sample, not independent source truth.",
+      "Missing from a later top-N sample does not establish removal, withdrawal or loss of eligibility.",
+      "Cache retrieval time, source publication time and local observation time are distinct.",
+      "At most five snapshots of at most five results; no complete source revision archive."
+    ]
+  },
+  "source_changes": {
+    "schema": "hive-watch-1",
+    "scope_sha256": "856c29aa550ce40755c00132f3d10fc54ea42fd6aee18a34ac6019f9bc91fbee",
+    "observed_at": "2026-12-03T05:49:39.386980+00:00",
+    "records": [
+      {
+        "record_id": "crossref:10.65621/ymsx2577",
+        "source": "crossref",
+        "title": "artificial intelligence artificielle",
+        "data": {
+          "doi": "10.65621/ymsx2577",
+          "journal": "SEXTANT: masculinities, sexualities &amp; decolonialities",
+          "publication_parts": [
+            2026,
+            11,
+            25
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.65621/ymsx2577",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-11-25"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-11-25",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "9eeb8ecfcbdcdbf90d73b26772ce0600893484965fde2e71ebdafd3001573575"
+      },
+      {
+        "record_id": "crossref:10.51256/anj092604",
+        "source": "crossref",
+        "title": "Artificial intelligence",
+        "data": {
+          "doi": "10.51256/anj092604",
+          "journal": "American Nurse Journal",
+          "publication_parts": [
+            2026,
+            9,
+            7
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.51256/anj092604",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-09-07"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-09-07",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "bcc1c05f641386925a052d37086af2bfcdb85d51e634ea1158ddb71e902a0e3a"
+      },
+      {
+        "record_id": "crossref:10.25281/2411-2305-2026-4-122-131",
+        "source": "crossref",
+        "title": "Artificial Intelligence for Libraries or Libraries for Artificial Intelligence?",
+        "data": {
+          "doi": "10.25281/2411-2305-2026-4-122-131",
+          "journal": "Bibliography and Bibliology",
+          "publication_parts": [
+            2026,
+            8,
+            18
+          ]
+        },
+        "citation": {
+          "source": "Crossref",
+          "url": "https://doi.org/10.25281/2411-2305-2026-4-122-131",
+          "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+          "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+          "source_timestamp": "2026-08-18"
+        },
+        "observed_at": "2026-12-03T05:40:09.579Z",
+        "published_at": "2026-08-18",
+        "changed_at": "2026-12-03T05:40:09.579Z",
+        "fingerprint": "0a1bc03ce5371d165e2791cbf720958ce8881969e88423080db8a2b8f66d2622"
+      }
+    ],
+    "observations": [
+      {
+        "observed_at": "2026-12-03T05:49:39.386980+00:00",
+        "records": [
+          {
+            "record_id": "crossref:10.65621/ymsx2577",
+            "source": "crossref",
+            "title": "artificial intelligence artificielle",
+            "data": {
+              "doi": "10.65621/ymsx2577",
+              "journal": "SEXTANT: masculinities, sexualities &amp; decolonialities",
+              "publication_parts": [
+                2026,
+                11,
+                25
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.65621/ymsx2577",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-11-25"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-11-25",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "9eeb8ecfcbdcdbf90d73b26772ce0600893484965fde2e71ebdafd3001573575"
+          },
+          {
+            "record_id": "crossref:10.51256/anj092604",
+            "source": "crossref",
+            "title": "Artificial intelligence",
+            "data": {
+              "doi": "10.51256/anj092604",
+              "journal": "American Nurse Journal",
+              "publication_parts": [
+                2026,
+                9,
+                7
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.51256/anj092604",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-09-07"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-09-07",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "bcc1c05f641386925a052d37086af2bfcdb85d51e634ea1158ddb71e902a0e3a"
+          },
+          {
+            "record_id": "crossref:10.25281/2411-2305-2026-4-122-131",
+            "source": "crossref",
+            "title": "Artificial Intelligence for Libraries or Libraries for Artificial Intelligence?",
+            "data": {
+              "doi": "10.25281/2411-2305-2026-4-122-131",
+              "journal": "Bibliography and Bibliology",
+              "publication_parts": [
+                2026,
+                8,
+                18
+              ]
+            },
+            "citation": {
+              "source": "Crossref",
+              "url": "https://doi.org/10.25281/2411-2305-2026-4-122-131",
+              "attribution": "Source: Crossref member-deposited bibliographic metadata. DOI links identify original works; no endorsement or independent correctness guarantee.",
+              "rights": "Bibliographic facts reusable; Crossref-generated data CC0. Abstracts/full text, author details and references are excluded from this adapter.",
+              "source_timestamp": "2026-08-18"
+            },
+            "observed_at": "2026-12-03T05:40:09.579Z",
+            "published_at": "2026-08-18",
+            "changed_at": "2026-12-03T05:40:09.579Z",
+            "fingerprint": "0a1bc03ce5371d165e2791cbf720958ce8881969e88423080db8a2b8f66d2622"
+          }
+        ]
+      }
+    ],
+    "events": {
+      "baseline_records": 3,
+      "new_to_watch": [],
+      "changed": [],
+      "unchanged": [],
+      "not_in_current_sample": []
+    },
+    "coverage": {
+      "sources": [
+        {
+          "source": "crossref",
+          "cached_records": 542,
+          "last_observed_at": "2026-12-03T05:40:09.579Z",
+          "freshness": "within_cache_window"
+        }
+      ],
+      "requested_sources_without_fresh_cache": [],
+      "candidate_rows_returned": 40,
+      "complete": false,
+      "scope": "Bounded source-specific cache and at most forty indexed unified-cache candidates; not exhaustive discovery"
+    },
+    "source_change_detection": {
+      "meaning": "New or fingerprint-changed records first observed after the from date",
+      "since": "2026-12-01",
+      "limitation": "Unchanged records retain prior changed_at. Existing legacy grant/regulatory tables do not expose a comparable per-record change timestamp here and are excluded from this operation."
+    },
+    "limitations": [
+      "First observation establishes a baseline; it is not newly published information.",
+      "New-to-watch and fingerprint changes refer to this bounded sample, not independent source truth.",
+      "Missing from a later top-N sample does not establish removal, withdrawal or loss of eligibility.",
+      "Cache retrieval time, source publication time and local observation time are distinct.",
+      "At most five snapshots of at most five results; no complete source revision archive."
+    ]
+  }
+}

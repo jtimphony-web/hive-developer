@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-12-03T06:14:16.371Z",
+  "python": {
+    "name": "hive-research-api",
+    "version": "0.1.0",
+    "runtime_dependencies": 0,
+    "interpreters_tested": [
+      "3.8",
+      "3.13"
+    ],
+    "wheel_and_sdist_built": true,
+    "twine_check": "PASS",
+    "installed_wheel_catalog": "PASS",
+    "unit_tests": 13,
+    "registry_published": false,
+    "authentication_available": false
+  },
+  "npm": {
+    "name": "hive-research-api",
+    "version": "0.1.0",
+    "runtime_dependencies": 0,
+    "packed_files": 6,
+    "installed_package_exports_and_catalog": "PASS",
+    "private_flag": true,
+    "registry_published": false,
+    "authentication_available": false
+  },
+  "langchain": {
+    "version": "1.8.5",
+    "real_public_discovery_tool": "PASS",
+    "exposed_tools": [
+      "hive_discover",
+      "hive_prepare_quote"
+    ],
+    "execution_tool_exposed": false,
+    "model_calls": 0
+  },
+  "postman": {
+    "collection": "HIVE AI Agent Quickstart",
+    "requests": 20,
+    "collection_sha256": "20bde417c8dc9b0ef031b094673b158b1cc4421684b2dda577a3343110201983",
+    "actual_credentials": 0,
+    "shared_variables": [
+      "base_url"
+    ],
+    "remote_upload": "awaiting_owner_authentication",
+    "workspace": "https://www.postman.com/jtimphony-3198597/hive-research-api/overview"
+  },
+  "additional_expenditure_usd": 0
+}

@@ -1,0 +1,230 @@
+{
+  "test_kind": "actual_scoped_sandbox_HTTP_with_Postman_scripts_in_Node_VM",
+  "postman_ui_runner_exercised": false,
+  "requests": 20,
+  "postman_script_assertions": 52,
+  "executions": [
+    {
+      "task": "Scientific bibliography",
+      "http": 200,
+      "results": 3,
+      "citations": 3,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 1353,
+        "d1_rows_written": 0,
+        "wall_ms": 28,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    },
+    {
+      "task": "Economic intelligence",
+      "http": 200,
+      "results": 3,
+      "citations": 3,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 81,
+        "d1_rows_written": 0,
+        "wall_ms": 36,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    },
+    {
+      "task": "Corporate filings",
+      "http": 200,
+      "results": 2,
+      "citations": 2,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 761,
+        "d1_rows_written": 0,
+        "wall_ms": 43,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    },
+    {
+      "task": "Grants and funding",
+      "http": 200,
+      "results": 3,
+      "citations": 3,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 78,
+        "d1_rows_written": 0,
+        "wall_ms": 47,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    },
+    {
+      "task": "Regulatory intelligence",
+      "http": 200,
+      "results": 0,
+      "citations": 0,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 40,
+        "d1_rows_written": 0,
+        "wall_ms": 46,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    },
+    {
+      "task": "Scientific change detection",
+      "http": 200,
+      "results": 3,
+      "citations": 3,
+      "nonmonetary_units": 10,
+      "processing": {
+        "d1_rows_read": 1353,
+        "d1_rows_written": 0,
+        "wall_ms": 36,
+        "platform_cpu_ms": null,
+        "model_calls": 0,
+        "paid_external_calls": 0,
+        "upstream_requests": 0
+      }
+    }
+  ],
+  "latencies": [
+    {
+      "task": "Public discovery — no key needed",
+      "path": "/v4/catalog",
+      "http": 200,
+      "elapsed_network_and_json_ms": 291.93
+    },
+    {
+      "task": "Public discovery — no key needed",
+      "path": "/v4/readiness",
+      "http": 200,
+      "elapsed_network_and_json_ms": 80.97
+    },
+    {
+      "task": "Scientific bibliography",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 166.49
+    },
+    {
+      "task": "Scientific bibliography",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 339.09
+    },
+    {
+      "task": "Scientific bibliography",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 110.98
+    },
+    {
+      "task": "Economic intelligence",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 191.06
+    },
+    {
+      "task": "Economic intelligence",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 321.05
+    },
+    {
+      "task": "Economic intelligence",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 159.67
+    },
+    {
+      "task": "Corporate filings",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 142.56
+    },
+    {
+      "task": "Corporate filings",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 361.85
+    },
+    {
+      "task": "Corporate filings",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 124.86
+    },
+    {
+      "task": "Grants and funding",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 151.67
+    },
+    {
+      "task": "Grants and funding",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 362.08
+    },
+    {
+      "task": "Grants and funding",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 121.51
+    },
+    {
+      "task": "Regulatory intelligence",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 182.22
+    },
+    {
+      "task": "Regulatory intelligence",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 350.2
+    },
+    {
+      "task": "Regulatory intelligence",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 111.79
+    },
+    {
+      "task": "Scientific change detection",
+      "path": "/v4/quotes",
+      "http": 200,
+      "elapsed_network_and_json_ms": 250.74
+    },
+    {
+      "task": "Scientific change detection",
+      "path": "/v4/research",
+      "http": 200,
+      "elapsed_network_and_json_ms": 333.77
+    },
+    {
+      "task": "Scientific change detection",
+      "path": "/v4/requests/{id}",
+      "http": 200,
+      "elapsed_network_and_json_ms": 127.32
+    }
+  ],
+  "paid_calls": 0,
+  "live_purchases": 0,
+  "passed": true,
+  "note": "Six-folder run used the original singular grant regulatory query and returned zero there. The final collection uses notice, separately qualified to return three records in benchmark.json. This is Node VM plus actual HTTP, not a Postman UI runner."
+}

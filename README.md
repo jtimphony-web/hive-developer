@@ -6,7 +6,11 @@ Build source-linked research workflows for AI agents, developer tools and resear
 
 **Advanced research: $0.10 per request (10 credits). $5 buys 500 credits**, enough for 50 advanced requests at that price. LIVE access requires individual US customer approval, policy acceptance and funding. Initial purchase limits remain one $5 package per approved account, five orders overall and $25 maximum gross collections. [Pricing and access details](docs/PRICING.md).
 
+**New:** [external Python research agent](docs/RESEARCH_AGENT.md), [HIVE Watch](docs/HIVE_WATCH.md), and an audited [AI Agent Quickstart collection](postman/README.md). The agent separates quotes from explicit sandbox execution, verifies status and compares bounded source observations. [Measured API reference comparison](docs/BENCHMARKS.md) reports actual results and limitations. The Postman collection artifact is qualified; upload to the existing workspace is awaiting owner authentication.
+
 ## Start in under a minute
+
+Python wheel and npm distribution candidates are now prepared; registry publication is pending authenticated maintainer eligibility. See the [package installation and release guide](docs/PACKAGE_RELEASE.md). No PyPI/npm publication is claimed.
 
 Clone this public repository and run either client. No API key, package installation, account or payment is needed for catalog discovery.
 
@@ -51,7 +55,7 @@ Use the [five ready-to-adapt research requests](examples/research-requests.json)
 
 | Research task | Source and domain | Actual scope |
 | --- | --- | --- |
-| Find education paper metadata and DOI links | Crossref · `academic` | Selected education and artificial-intelligence title samples; no abstracts or full papers |
+| Find scientific metadata and DOI links | Crossref · `academic` | Five fixed title samples: education, AI, climate change, quantum computing and public health; recent collection window, no abstracts or full papers |
 | Shortlist education funding records for review | Grants.gov · `grants` | Existing six-topic synopsis sample; eligibility must be checked at the original notice |
 | Find grant-related regulatory metadata | Federal Register · `regulatory` | Selected daily grant-related documents, not all regulations |
 | Inspect Canadian or US GDP observations | World Bank · `economic` | Two GDP indicators for the US and Canada, reporting years 2021–2025; missing values excluded |

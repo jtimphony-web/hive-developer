@@ -7,12 +7,12 @@ All five [sample requests](../examples/research-requests.json) use `service: adv
 | Sample key | Question the metadata can help explore | Request scope | What to review next |
 | --- | --- | --- | --- |
 | `academic` | Which sampled education papers have DOI links? | Crossref, `education` | Open the DOI source and assess the work; no abstract/full paper is returned |
-| `grants` | Which sampled funding synopses mention education? | Grants.gov, `education` | Check the complete official notice, eligibility and deadline |
-| `regulatory` | Which sampled grant-related documents match the query? | Federal Register, `grant` | Read the official linked document and any later changes |
+| `grants` | Which sampled notices mention research funding? | Grants.gov, `research` | Check the complete official notice, eligibility and deadline |
+| `regulatory` | Which sampled grant-related notices are cached? | Federal Register, `notice` | Read the official linked document and any later changes |
 | `economic` | Which Canadian GDP growth observations are cached? | World Bank, `GDP`, country `CAN`, indicator `NY.GDP.MKTP.KD.ZG` | Preserve the indicator, units, reporting year and source attribution |
 | `corporate` | Which selected Microsoft filing records are cached? | SEC EDGAR, `Microsoft` | Open the original filing; index metadata is not financial analysis |
 
-Queries match one to eight indexed Latin-alphanumeric terms. They are not semantic prompts. Results can be empty or unavailable when a source is stale. Inspect the current catalog before preparing any quote.
+Search requires all of one to eight indexed Latin-alphanumeric terms, with title matches ranked first. These are not semantic prompts. The Federal Register upstream grant-related filter searches more source content than HIVE retains; the singular word `grant` can therefore return an empty metadata sample. The tested notice example uses the cached document type instead. Results can be empty or unavailable when a source is stale. Inspect the current catalog before preparing any quote.
 
 ## Python: prepare a chosen request
 

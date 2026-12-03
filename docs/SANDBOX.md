@@ -26,6 +26,8 @@ These commands only read the catalog. They do not register, quote, execute resea
 
 The account owner issues the key; these clients do not automate account creation or policy consent. Sandbox registration does not approve a commercial purchase or a separate private pilot.
 
+The sandbox wallet defaults to a **50-unit daily spending ceiling**, separate from its 100-unit balance and the agent key's limits. At 10 units per advanced request, that is up to five such executions per UTC day by default. A key with a higher daily limit does not override the wallet. Review any sandbox-only limit change explicitly in the account interface; leave LIVE limits unchanged. A limit response must not trigger an automatic retry, new account or balance purchase.
+
 ## 3. Save and review a quote
 
 Choose either implementation:

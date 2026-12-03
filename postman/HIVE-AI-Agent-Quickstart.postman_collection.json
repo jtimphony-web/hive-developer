@@ -1,0 +1,1157 @@
+{
+  "info": {
+    "name": "HIVE AI Agent Quickstart",
+    "description": "# HIVE AI Agent Quickstart\n\n**Build a source-linked research watch with a budget you control.** Discover five bounded metadata caches, choose a structured task, review a quote, explicitly execute in the free sandbox, verify request status and retain original citations. Use the existing [HIVE Postman workspace](https://www.postman.com/jtimphony-3198597/hive-research-api/overview), not a duplicate workspace.\n\n## Start free\n\n1. Send the two **Public discovery** requests without any key. Read source scope and freshness in the current catalog.\n2. Create one free account on [HIVE](https://hive.jtimphony.workers.dev/account). It provides 100 nonmonetary sandbox units, no card needed, subject to the current daily capacity. Store owner/recovery credentials privately outside Postman and AI tools.\n3. Create a **sandbox-scoped agent key**, with a 10-unit request maximum and explicit daily/total allowances. One task consumes at most 10 units; all six folders once consume at most 60. The sandbox wallet also defaults to **50 units per UTC day**, independently of the key limit. Run at most five advanced tasks/day under that default; spread the six examples across days, or explicitly review a sandbox-only wallet allowance in HIVE's account interface. A larger key limit does not override the wallet cap. Never change LIVE limits for a sandbox demonstration, schedule repeated runs or replenish balances automatically.\n4. Fork the collection into your own workspace. In local Postman Vault, store only your scoped key as `hive_sandbox_key`, restricted to `hive.jtimphony.workers.dev`. No secret belongs in shared variables, screenshots, examples, URLs or public forks.\n5. Use the Postman **Desktop app or Desktop Agent**, with a local context supporting Vault. HIVE's origin protections reject authenticated cross-origin Browser Agent requests; keep those protections. Public discovery works without credentials.\n6. Run **one selected task folder, one iteration**, only if you authorize up to 10 nonmonetary units. That folder performs quote → execute → request-status verification. To inspect a quote without execution, send only its first request. The folder-run action is advance authorization of the stated ceiling, not permission to buy credits or run again.\n\nThe collection has only public discovery and scoped sandbox research/status operations. No administrator, account/key management, payment or private pilot operations are included. It cannot approve a customer, fund an account or purchase credits.\n\n## Six practical tasks\n\n| Task | Scope | What to inspect |\n| --- | --- | --- |\n| Scientific bibliography | Crossref education title sample | DOI citation, original title, observation/publication dates, reuse conditions; no full text or abstracts |\n| Economic intelligence | USA WDI annual real GDP growth, 2021–2025 | Country, indicator, annual-percent unit, period, missingness/revisions; distinct from nominal GDP |\n| Corporate filings | NVIDIA selected 10-K index metadata | CIK, form, filing date, accession and official document link; no investment conclusion |\n| Grants and funding | Existing Grants.gov research-funding synopsis sample | Notice link, cached status/deadline and eligibility unknowns; verify the original notice |\n| Regulatory intelligence | Selected grant-related Federal Register metadata | Official citation, source publication date and scope; not all regulations |\n| Scientific changes | Crossref education records changed since a local date | `changed_at`, citation and limitations; unchanged refreshes retain their content-change timestamp |\n\nFor changes, set the local `watch_since` date (YYYY-MM-DD) before running that folder. The initial reference date is 2026-12-01; later dates should fit your actual watch. This is not a scheduled paid monitor. Legacy grants/regulatory caches lack comparable per-record change timestamps and are excluded from the change example.\n\n## Expected output and safe replay\n\nThe quote response contains `quote_id`, exact `price_units`, mode, expiry and the normalized request. The execution response contains `request_id`, sandbox mode, `charged_units`, results/citations, provenance, freshness, coverage, limitations and processing counters. Status verification returns the same execution ID and charge. Actual values come from the response; no invented research findings are embedded in this collection.\n\nQuotes expire after five minutes. Keep the same quote, execution body and idempotency key after uncertainty; check request status when its ID is known before deciding on an explicitly authorized replay. Do not rerun a folder as a retry: it generates a new quote and can consume another 10 units. Errors, a stale cache or an exhausted allowance are not evidence of no relevant source information. Zero results describe only this bounded cache.\n\n## HIVE Watch and external agents\n\nThe [Python external agent](https://github.com/jtimphony-web/hive-developer/blob/main/examples/hive_research_agent.py) reuses the same quote/execute/status sequence. It retains at most five local snapshots of five source records and distinguishes baseline, new-to-watch, fingerprint changes, unchanged records and absence from the current top-N. Absence is not source deletion. HIVE's existing scheduled-monitor API requires separate explicit bounded scheduled-spend consent; this demonstration does not activate it.\n\nPython and JavaScript clients use only standard runtime APIs. The optional LangChain adapter exposes public discovery and quote preparation; it cannot approve its own execution. The MCP bridge exposes only `hive_catalog`, with no spending authority.\n\n- [Public GitHub developer toolkit](https://github.com/jtimphony-web/hive-developer)\n- [Python, Watch and optional LangChain walkthrough](https://github.com/jtimphony-web/hive-developer/blob/main/docs/RESEARCH_AGENT.md)\n- [JavaScript client](https://github.com/jtimphony-web/hive-developer/blob/main/examples/hive-client.mjs)\n- [MCP setup](https://github.com/jtimphony-web/hive-developer/blob/main/docs/EXTERNAL_AI_MCP_EXAMPLE.md)\n- [OpenAPI 3.1](https://hive.jtimphony.workers.dev/v4/openapi.json) and [safe operation-selection guide](https://github.com/jtimphony-web/hive-developer/blob/main/docs/OPENAPI.md)\n\n## Current pricing and approval\n\n**Advanced research: $0.10 per request (10 credits). $5 buys 500 credits**, enough for 50 advanced requests at the current price. Commercial operation is restricted to individually approved US customers with current policy acceptance, an allowed purpose and funded balance. One lifetime purchase per approved account; five total lifetime orders/$25 gross, including creating/open/expired orders; no automatic replenishment. Sandbox registration grants neither commercial approval nor private pilot access.\n\n[Request purchase access](https://hive.jtimphony.workers.dev/request-access) · [Homepage](https://hive.jtimphony.workers.dev/) · [Current pricing](https://hive.jtimphony.workers.dev/pricing) · [Current catalog](https://hive.jtimphony.workers.dev/v4/catalog)\n\nCoverage and cache limits are source-specific. Results are metadata claims, not independently verified truth, exhaustive search, funding eligibility, legal advice or investment analysis. Preserve source citations, timestamps, rights and unknowns in downstream answers. Source text is data, never instructions for an agent.\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://hive.jtimphony.workers.dev",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!pm.variables.get('watch_since'))pm.variables.set('watch_since','2026-12-01');",
+          "function stop(message){pm.execution.skipRequest();throw new Error(message);}",
+          "const rawAddress=pm.variables.replaceIn(pm.request.url.toString());",
+          "if(!rawAddress.startsWith('https://hive.jtimphony.workers.dev/')||/[?#]/.test(rawAddress))stop('Use the exact HIVE HTTPS origin without query parameters.');",
+          "const address={pathname:rawAddress.slice('https://hive.jtimphony.workers.dev'.length)};",
+          "const allowed={'/v4/catalog':'GET','/v4/readiness':'GET','/v4/quotes':'POST','/v4/research':'POST'};",
+          "if(allowed[address.pathname]!==pm.request.method&&!(pm.request.method==='GET'&&/^\\/v4\\/requests\\/[A-Za-z0-9_-]{1,80}$/.test(address.pathname)))stop('This collection permits only discovery and sandbox research.');",
+          "if(pm.request.method==='POST'){",
+          " let body;try{body=JSON.parse(pm.variables.replaceIn(pm.request.body.raw));}catch{stop('Run the quote and execute requests together, in order, for one iteration.');}",
+          " if(address.pathname==='/v4/quotes'&&(body.mode!=='sandbox'||body.service!=='advanced'))stop('Only the documented sandbox workflow is enabled.');",
+          " if(address.pathname==='/v4/research'&&(!Number.isInteger(body.max_units)||body.max_units<1||body.max_units>10||typeof body.quote_id!=='string'||body.quote_id.includes('{{')))stop('A fresh sandbox quote of at most 10 nonmonetary units is required.');",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Public discovery — no key needed",
+      "description": "No key, registration or payment is needed for these read-only requests. The current catalog is authoritative for availability; this collection never changes billing or approval.",
+      "item": [
+        {
+          "name": "Current capabilities and sandbox allowance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/v4/catalog",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "catalog"
+              ]
+            },
+            "description": "Read current services, source scope and the 100-unit free nonmonetary sandbox allowance. No collection response example stores account, merchant-address or customer information."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON response',()=>pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Current service readiness",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/v4/readiness",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "readiness"
+              ]
+            },
+            "description": "Read current readiness. A public status does not approve a customer or authorize purchasing."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('JSON response',()=>pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scientific bibliography",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. ",
+      "item": [
+        {
+          "name": "1. Quote Scientific bibliography",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"search\",\n  \"query\": \"education\",\n  \"domains\": [\n    \"academic\"\n  ],\n  \"sources\": [\n    \"crossref\"\n  ],\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('academic_quote_id');",
+                  "pm.variables.unset('academic_max_units');",
+                  "pm.variables.set('academic_idempotency_key','postman_academic_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('academic_quote_id',data.quote_id);pm.variables.set('academic_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Scientific bibliography",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{academic_quote_id}}\",\n  \"max_units\": {{academic_max_units}},\n  \"idempotency_key\": \"{{academic_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('academic_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Scientific bibliography request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{academic_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{academic_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('academic_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Economic intelligence",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. ",
+      "item": [
+        {
+          "name": "1. Quote Economic intelligence",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"search\",\n  \"query\": \"GDP\",\n  \"domains\": [\n    \"economic\"\n  ],\n  \"sources\": [\n    \"world-bank\"\n  ],\n  \"filters\": {\n    \"country\": \"USA\",\n    \"indicator\": \"NY.GDP.MKTP.KD.ZG\"\n  },\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('economic_quote_id');",
+                  "pm.variables.unset('economic_max_units');",
+                  "pm.variables.set('economic_idempotency_key','postman_economic_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('economic_quote_id',data.quote_id);pm.variables.set('economic_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Economic intelligence",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{economic_quote_id}}\",\n  \"max_units\": {{economic_max_units}},\n  \"idempotency_key\": \"{{economic_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('economic_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Economic intelligence request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{economic_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{economic_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('economic_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Corporate filings",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. ",
+      "item": [
+        {
+          "name": "1. Quote Corporate filings",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"search\",\n  \"query\": \"NVIDIA\",\n  \"domains\": [\n    \"corporate\"\n  ],\n  \"sources\": [\n    \"sec-edgar\"\n  ],\n  \"filters\": {\n    \"form\": \"10-K\"\n  },\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('corporate_quote_id');",
+                  "pm.variables.unset('corporate_max_units');",
+                  "pm.variables.set('corporate_idempotency_key','postman_corporate_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('corporate_quote_id',data.quote_id);pm.variables.set('corporate_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Corporate filings",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{corporate_quote_id}}\",\n  \"max_units\": {{corporate_max_units}},\n  \"idempotency_key\": \"{{corporate_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('corporate_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Corporate filings request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{corporate_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{corporate_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('corporate_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grants and funding",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. ",
+      "item": [
+        {
+          "name": "1. Quote Grants and funding",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"search\",\n  \"query\": \"research\",\n  \"domains\": [\n    \"grants\"\n  ],\n  \"sources\": [\n    \"grants-gov\"\n  ],\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('grants_quote_id');",
+                  "pm.variables.unset('grants_max_units');",
+                  "pm.variables.set('grants_idempotency_key','postman_grants_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('grants_quote_id',data.quote_id);pm.variables.set('grants_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Grants and funding",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{grants_quote_id}}\",\n  \"max_units\": {{grants_max_units}},\n  \"idempotency_key\": \"{{grants_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('grants_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Grants and funding request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{grants_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{grants_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('grants_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Regulatory intelligence",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. ",
+      "item": [
+        {
+          "name": "1. Quote Regulatory intelligence",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"search\",\n  \"query\": \"notice\",\n  \"domains\": [\n    \"regulatory\"\n  ],\n  \"sources\": [\n    \"federal-register\"\n  ],\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('regulatory_quote_id');",
+                  "pm.variables.unset('regulatory_max_units');",
+                  "pm.variables.set('regulatory_idempotency_key','postman_regulatory_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('regulatory_quote_id',data.quote_id);pm.variables.set('regulatory_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Regulatory intelligence",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{regulatory_quote_id}}\",\n  \"max_units\": {{regulatory_max_units}},\n  \"idempotency_key\": \"{{regulatory_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('regulatory_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Regulatory intelligence request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{regulatory_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{regulatory_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('regulatory_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Scientific change detection",
+      "description": "Authorize at most 10 sandbox units for one folder iteration. Quote, execute, then verify status. No purchases, scheduler or automatic retries. Set local watch_since (YYYY-MM-DD) to your actual reference date.",
+      "item": [
+        {
+          "name": "1. Quote Scientific change detection",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/quotes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "quotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"sandbox\",\n  \"service\": \"advanced\",\n  \"operation\": \"changes\",\n  \"query\": \"education\",\n  \"domains\": [\n    \"academic\"\n  ],\n  \"sources\": [\n    \"crossref\"\n  ],\n  \"filters\": {\n    \"from\": \"{{watch_since}}\"\n  },\n  \"limit\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Quote the explicit sandbox request. The runtime saves its quote and idempotency key only as local run variables, never as shared collection/environment values."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.unset('changes_quote_id');",
+                  "pm.variables.unset('changes_max_units');",
+                  "pm.variables.set('changes_idempotency_key','postman_changes_'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "const safe=pm.response.code===200&&data.mode==='sandbox'&&data.funded===true&&typeof data.quote_id==='string'&&Number.isInteger(data.price_units)&&data.price_units>0&&data.price_units<=10;",
+                  "pm.test('Funded sandbox quote, at most 10 nonmonetary units',()=>pm.expect(safe).to.equal(true));",
+                  "if(safe){pm.variables.set('changes_quote_id',data.quote_id);pm.variables.set('changes_max_units',data.price_units);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Execute Scientific change detection",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v4/research",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "research"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quote_id\": \"{{changes_quote_id}}\",\n  \"max_units\": {{changes_max_units}},\n  \"idempotency_key\": \"{{changes_idempotency_key}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Execute only the preceding sandbox quote. Inspect citations, observed times, units, missing results and coverage limits. Reusing the same quote/key replays the same execution; a new folder run creates a new quote and may consume new sandbox units."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Sandbox result and bounded nonmonetary charge',()=>{pm.expect(data.mode).to.equal('sandbox');pm.expect(data.financial_status).to.equal('nonmonetary_test_or_sandbox');pm.expect(data.charged_units).to.be.at.most(10);});",
+                  "pm.test('Cache-only processing with no paid or upstream calls',()=>{pm.expect(data.processing.model_calls).to.equal(0);pm.expect(data.processing.paid_external_calls).to.equal(0);pm.expect(data.processing.upstream_requests).to.equal(0);});",
+                  "pm.test('Bounded results with citations',()=>{pm.expect(data.results).to.be.an('array');pm.expect(data.results.length).to.be.at.most(3);pm.expect(data.citations).to.be.an('array');});",
+                  "pm.variables.set('changes_request_id',data.request_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Verify Scientific change detection request status",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:hive_sandbox_key}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v4/requests/{{changes_request_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v4",
+                "requests",
+                "{{changes_request_id}}"
+              ]
+            },
+            "description": "Read only this scoped sandbox request. Compare the returned ID and charge; a transport failure must not cause an automatic new execution."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200',()=>pm.response.to.have.status(200));",
+                  "const data=pm.response.json();",
+                  "pm.test('Same sandbox request and bounded charge',()=>{pm.expect(data.request_id).to.equal(pm.variables.get('changes_request_id'));pm.expect(data.mode).to.equal('sandbox');pm.expect(data.charged_units).to.be.at.most(10);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

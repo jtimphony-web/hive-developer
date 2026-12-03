@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-12-03T06:00:32.777233+00:00",
+  "test_kind": "bounded_real_API_reference_comparison",
+  "live_purchases": 0,
+  "paid_calls": 0,
+  "model_calls": 0,
+  "hive_complete_quote_execute_status_ms": 1980.68,
+  "hive_http_timings": [
+    {
+      "path": "/v4/account",
+      "elapsed_http_and_json_ms": 212.07
+    },
+    {
+      "path": "/v4/catalog",
+      "elapsed_http_and_json_ms": 353
+    },
+    {
+      "path": "/v4/quotes",
+      "elapsed_http_and_json_ms": 300.02
+    },
+    {
+      "path": "/v4/account",
+      "elapsed_http_and_json_ms": 244.99
+    },
+    {
+      "path": "/v4/research",
+      "elapsed_http_and_json_ms": 407.52
+    },
+    {
+      "path": "/v4/account",
+      "elapsed_http_and_json_ms": 265.44
+    },
+    {
+      "path": "/v4/requests/{id}",
+      "elapsed_http_and_json_ms": 196.68
+    }
+  ],
+  "hive_returned_records": 3,
+  "idempotent_replay_full_client_ms": [
+    488.52,
+    497.23,
+    548.1
+  ],
+  "direct_crossref_three_record_calls": [
+    {
+      "elapsed_http_and_json_ms": 740.15,
+      "records": 3,
+      "doi_present": 3,
+      "education_in_title": 3
+    },
+    {
+      "elapsed_http_and_json_ms": 915.76,
+      "records": 3,
+      "doi_present": 3,
+      "education_in_title": 3
+    },
+    {
+      "elapsed_http_and_json_ms": 945.57,
+      "records": 3,
+      "doi_present": 3,
+      "education_in_title": 3
+    }
+  ],
+  "passed": true,
+  "regulatory_notice_results": 3,
+  "sandbox_units_spent": 20,
+  "idempotent_replays_added_units": 0,
+  "source_citations_complete": true,
+  "processing": {
+    "statements": 2,
+    "d1_rows_read": 1353,
+    "d1_rows_written": 0,
+    "wall_ms": 29,
+    "platform_cpu_ms": null,
+    "actual_provider_charge_usd": null,
+    "model_calls": 0,
+    "paid_external_calls": 0,
+    "upstream_requests": 0
+  },
+  "freshness": {
+    "sources": [
+      {
+        "source": "crossref",
+        "cached_records": 542,
+        "last_observed_at": "2026-12-03T05:40:09.579Z",
+        "freshness": "within_cache_window"
+      }
+    ],
+    "requested_sources_without_fresh_cache": [],
+    "candidate_rows_returned": 40,
+    "complete": false,
+    "scope": "Bounded source-specific cache and at most forty indexed unified-cache candidates; not exhaustive discovery"
+  },
+  "limitations": [
+    "Three direct source calls, one HIVE full workflow and three replays are too small for a general latency claim.",
+    "Direct provider search and HIVE bounded-cache ranking need not return the same records.",
+    "No human researcher, browsing AI, paid model, complete cost, CPU or profitability comparison was measured.",
+    "Sandbox units are nonmonetary; published LIVE price is not actual expenditure."
+  ],
+  "temporary_account_closed_and_keys_revoked": true
+}

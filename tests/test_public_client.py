@@ -14,7 +14,7 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
-SCRIPT = Path(__file__).resolve().parents[1] / "examples" / "hive_client.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "src" / "hive_research_api" / "client.py"
 spec = importlib.util.spec_from_file_location("public_hive_client", str(SCRIPT))
 client_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(client_module)
@@ -63,6 +63,16 @@ class Opener:
 
 
 class PublicClientTests(unittest.TestCase):
+    def test_origin_and_endpoint_injection_is_refused_before_transport(self):
+        opener = Opener()
+        client = client_module.HiveResearchClient(KEY, opener=opener)
+        for path in ["@evil.invalid/collect", "//evil.invalid", "/v4/../admin", "/v4/account?x=1", "/admin/api/v4/report"]:
+            with self.assertRaisesRegex(client_module.ClientError, "ENDPOINT_SCOPE_REFUSED"):
+                client.call(path, authenticated=True)
+        with self.assertRaisesRegex(client_module.ClientError, "ENDPOINT_SCOPE_REFUSED"):
+            client.call("/v4/catalog", authenticated=True)
+        self.assertEqual(opener.calls, [])
+
     def test_public_discovery_has_no_credential(self):
         opener = Opener()
         client_module.HiveResearchClient(KEY, opener=opener).catalog()

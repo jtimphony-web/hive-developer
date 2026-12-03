@@ -1,0 +1,20 @@
+{
+  "name": "hive-research-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-free HIVE research client with explicit scoped execution and spending limits",
+  "type": "module",
+  "exports": {
+    ".": "./examples/hive-client.mjs",
+    "./mcp": "./examples/hive-public-mcp-stdio.mjs"
+  },
+  "files": ["examples/hive-client.mjs", "examples/hive-public-mcp-stdio.mjs", "LICENSE", "NOTICE.md"],
+  "engines": {"node": ">=20"},
+  "license": "MIT",
+  "author": "HIVE",
+  "repository": {"type": "git", "url": "git+https://github.com/jtimphony-web/hive-developer.git"},
+  "homepage": "https://hive.jtimphony.workers.dev/",
+  "bugs": {"url": "https://github.com/jtimphony-web/hive-developer/issues"},
+  "keywords": ["research", "metadata", "api", "mcp", "provenance", "grants"],
+  "scripts": {"test": "node --test tests/public-client.test.mjs"}
+}

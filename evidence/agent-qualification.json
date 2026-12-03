@@ -1,0 +1,54 @@
+{
+  "observed_at": "2026-12-03T05:48:42.260031+00:00",
+  "test_kind": "actual_external_agent_subscope",
+  "agent_executions": [
+    {
+      "task": "baseline",
+      "request_status_verified": true,
+      "charged_nonmonetary_units": 10,
+      "records": 3,
+      "events": {
+        "baseline_records": 3,
+        "new_to_watch": [],
+        "changed": [],
+        "unchanged": [],
+        "not_in_current_sample": []
+      }
+    },
+    {
+      "task": "repeat",
+      "request_status_verified": true,
+      "charged_nonmonetary_units": 10,
+      "records": 3,
+      "events": {
+        "baseline_records": 0,
+        "new_to_watch": [],
+        "changed": [],
+        "unchanged": [
+          "crossref:10.53386/nilq.v77irs.1390",
+          "crossref:10.1137/26m1946427",
+          "crossref:10.4013/arq.2026.221.04"
+        ],
+        "not_in_current_sample": []
+      }
+    },
+    {
+      "task": "source_changes",
+      "request_status_verified": true,
+      "charged_nonmonetary_units": 10,
+      "records": 3,
+      "events": {
+        "baseline_records": 3,
+        "new_to_watch": [],
+        "changed": [],
+        "unchanged": [],
+        "not_in_current_sample": []
+      }
+    }
+  ],
+  "agent_execution_scope_passed": true,
+  "temporary_account_closed_and_keys_revoked": true,
+  "combined_harness_initially_stopped_by_default_wallet_cap": true,
+  "live_purchases": 0,
+  "paid_calls": 0
+}

@@ -20,7 +20,7 @@
     "sources": [
       "grants-gov"
     ],
-    "query": "education",
+    "query": "research",
     "limit": 3
   },
   "regulatory": {
@@ -32,7 +32,7 @@
     "sources": [
       "federal-register"
     ],
-    "query": "grant",
+    "query": "notice",
     "limit": 3
   },
   "economic": {
