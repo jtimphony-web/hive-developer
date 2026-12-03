@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-03T06:22:19.323Z",
+  "method": "Three DOI resolver HEAD requests without following publisher redirects or reading paper contents",
+  "checks": [
+    {
+      "record_id": "crossref:10.53386/nilq.v77irs.1390",
+      "resolver_http": 302,
+      "redirect_host": "nilq.qub.ac.uk",
+      "content_or_fact_verification": false
+    },
+    {
+      "record_id": "crossref:10.1137/26m1946427",
+      "resolver_http": 302,
+      "redirect_host": "epubs.siam.org",
+      "content_or_fact_verification": false
+    },
+    {
+      "record_id": "crossref:10.4013/arq.2026.221.04",
+      "resolver_http": 302,
+      "redirect_host": "revistas.unisinos.br",
+      "content_or_fact_verification": false
+    }
+  ]
+}

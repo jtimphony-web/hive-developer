@@ -93,7 +93,7 @@ Current policies: [terms](https://hive.jtimphony.workers.dev/policies/terms), [p
 
 ```sh
 node --test tests/public-client.test.mjs
-python -B -m unittest discover -s tests -p "test_public_client.py"
+python -B -m unittest discover -s tests -p "test_*.py"
 node examples/hive-openapi.mjs
 ```
 

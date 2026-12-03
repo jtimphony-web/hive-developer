@@ -26,6 +26,8 @@ The actual Watch demonstration established a three-record baseline and then corr
 
 The current catalog reported 1,088 cached records across five sources after the guarded expansion, with source-specific observation timestamps and freshness limits. That is inventory, not 1,088 independently verified findings or proof of customer usefulness. Earlier retained samples can predate the new collection window. Crossref title/DOI metadata does not establish peer review, paper quality or retraction status. Read original works before relying on findings.
 
+A separate per-record freshness audit found **960 fresh metadata candidates** within that inventory: Crossref536, SEC292, WDI20, Grants75 and Federal Register37. Candidates still require source-identifier/URL validation and query matching; the forty-candidate retrieval bound remains. The strict target of1,000 fresh, useful records is not asserted as complete. Three baseline DOI resolver HEAD checks returned302redirects to publisher hosts; publisher contents, access and fact truth were not reviewed. [Resolver evidence](../evidence/citation-resolution.json).
+
 ## Where the observed design is useful
 
 - One client and result/provenance contract works across five bounded source families; an integrator can reuse quote, authorization, status and Watch handling instead of separately designing these controls for each source.
