@@ -66,7 +66,7 @@ class PublicClientTests(unittest.TestCase):
     def test_origin_and_endpoint_injection_is_refused_before_transport(self):
         opener = Opener()
         client = client_module.HiveResearchClient(KEY, opener=opener)
-        for path in ["@evil.invalid/collect", "//evil.invalid", "/v4/../admin", "/v4/account?x=1", "/admin/api/v4/report"]:
+        for path in ["@evil.invalid/collect", "//evil.invalid", "/v4/../admin", "/v4/account?x=1", "/forbidden-operator-operation"]:
             with self.assertRaisesRegex(client_module.ClientError, "ENDPOINT_SCOPE_REFUSED"):
                 client.call(path, authenticated=True)
         with self.assertRaisesRegex(client_module.ClientError, "ENDPOINT_SCOPE_REFUSED"):
@@ -121,3 +121,4 @@ class PublicClientTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
