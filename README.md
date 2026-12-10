@@ -2,6 +2,21 @@
 
 Build source-linked research workflows for AI agents, developer tools and research teams. **HIVE searches bounded, cached metadata** from Grants.gov, Crossref, the Federal Register, World Bank and SEC EDGAR. This public developer repository provides dependency-free Python and JavaScript clients, a read-only Model Context Protocol (MCP) bridge and an OpenAPI integration example.
 
+## Try HIVE from an AI agent — no sign-in
+
+Fetch the [free SEC filing sample](https://hive-sec-agent-pilot.dimpledmixer64.chatgpt.site/sample.json) from any agent with web or HTTP access. This separate, read-only pilot requires no HIVE account, API key, or payment.
+
+Copy this prompt into your agent:
+
+```text
+Read https://hive-sec-agent-pilot.dimpledmixer64.chatgpt.site/sample.json
+Show recent 10-Ks and 8-Ks for Apple (AAPL), Microsoft (MSFT), and NVIDIA (NVDA).
+For each result, include the filing date, the original SEC link, and when HIVE collected it.
+Use the coverage field. If the snapshot is stale or unavailable, say so. An empty or bounded sample does not prove no filings exist.
+```
+
+This is a bounded filing-index sample, not a complete alerting feed. The separate [hosted MCP pilot](https://hive-sec-agent-pilot.dimpledmixer64.chatgpt.site/) requires sign-in for MCP; the JSON sample does not.
+
 **[Visit HIVE](https://hive.jtimphony.workers.dev/)** · **[Try the free sandbox](docs/SANDBOX.md)** · **[Request purchase access](https://hive.jtimphony.workers.dev/request-access)** · **[Approved customer purchase](https://hive.jtimphony.workers.dev/account#commercial-panel)**
 
 **Advanced research: $0.10 per request (10 credits). $5 buys 500 credits**, enough for 50 advanced requests at that price. LIVE access requires individual US customer approval, policy acceptance and funding. Initial purchase limits remain one $5 package per approved account, five orders overall and $25 maximum gross collections. [Pricing and access details](docs/PRICING.md).
